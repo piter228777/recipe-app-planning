@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+actor "Пользователь" as U
+actor "Модератор" as M
+M --|> U
+
+rectangle "Приложение Рецептор" {
+  usecase "Поиск рецептов" as UC1
+  usecase "Фильтрация рецептов" as UC2
+  usecase "Просмотр подробного рецепта" as UC3
+  usecase "Добавление рецепта" as UC4
+  usecase "Сохранение в избранное" as UC5
+  usecase "Авторизация" as UC6
+  usecase "Проверка новых рецептов" as UC7
+  usecase "Одобрение рецепта" as UC8
+  usecase "Отклонение рецепта" as UC9
+  usecase "Удаление неподходящего контента" as UC10
+}
+
+U --> UC1
+U --> UC3
+U --> UC4
+U --> UC5
+M --> UC7
+M --> UC10
+
+UC2 ..> UC1 : <<extend>>
+UC4 ..> UC6 : <<include>>
+UC5 ..> UC6 : <<include>>
+UC7 ..> UC6 : <<include>>
+UC8 ..> UC7 : <<extend>>
+UC9 ..> UC7 : <<extend>>
+@enduml

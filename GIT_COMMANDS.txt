@@ -1,0 +1,7 @@
+cd recipe-app-planning
+git init
+git add .
+git commit -m "Первоначальная версия: SRS, UML, прототип"
+git branch -M main
+git remote add origin https://github.com/ЛОГИН/recipe-app-planning.git
+git push -u origin main
